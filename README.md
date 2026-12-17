@@ -10,6 +10,7 @@
 
 <p align="center">
   <a href="#how-routing-works">Method</a> &nbsp; · &nbsp;
+  <a href="https://huggingface.co/weiZH/GRNs">Hugging Face</a> &nbsp; · &nbsp;
   <a href="#checkpoints">Checkpoints</a> &nbsp; · &nbsp;
   <a href="#quick-start">Quick start</a> &nbsp; · &nbsp;
   <a href="#training-and-evaluation">Training</a> &nbsp; · &nbsp;
@@ -42,22 +43,22 @@ For fixed-rate generation, MaskGIT or BAR predicts a grid of routing codes for a
 
 ## Checkpoints
 
-The tables list results reported in the paper on ImageNet-1K at 256 × 256. Bit budgets are per patch. Green checks mark prepared checkpoints. Gray checks mark planned releases. Download links will appear here when the weights are hosted.
+The tables list results reported in the paper on ImageNet-1K at 256 × 256. Bit budgets are per patch. Click a green check to download the weights or select a filename to view it on [Hugging Face](https://huggingface.co/weiZH/GRNs). Gray checks mark planned releases.
 
 ### Image reconstruction
 
 | Tokenizer | Routed layers × experts | rFID ↓ | PSNR ↑ | SSIM ↑ | Checkpoint |
 | :-- | :--: | --: | --: | --: | :-- |
-| **GRNTok 18-bit** | 6 × 8 | 1.13 | 23.03 | 0.636 | <img src="assets/available.png" width="16" alt="Ready"> <code>grntok18.pt</code> |
-| **GRNTok 36-bit** | 12 × 8 | 0.76 | 24.89 | 0.720 | <img src="assets/available.png" width="16" alt="Ready"> <code>grntok36.pt</code> |
+| **GRNTok 18-bit** | 6 × 8 | 1.13 | 23.03 | 0.636 | [<img src="assets/available.png" width="16" alt="Download grntok18.pt">](https://huggingface.co/weiZH/GRNs/resolve/main/grntok18.pt?download=true) [grntok18.pt](https://huggingface.co/weiZH/GRNs/blob/main/grntok18.pt) |
+| **GRNTok 36-bit** | 12 × 8 | 0.76 | 24.89 | 0.720 | [<img src="assets/available.png" width="16" alt="Download grntok36.pt">](https://huggingface.co/weiZH/GRNs/resolve/main/grntok36.pt?download=true) [grntok36.pt](https://huggingface.co/weiZH/GRNs/blob/main/grntok36.pt) |
 | **GRNTok 64-bit** | 16 × 16 | 0.62 | 24.16 | 0.701 | <img src="assets/planned.png" width="16" alt="Planned"> Coming soon |
 
 ### Class-conditional generation
 
 | Generator | Tokenizer | Parameters | Steps | gFID-50K ↓ | IS ↑ | Checkpoint |
 | :-- | :-- | --: | --: | --: | --: | :-- |
-| **MaskGIT** | 36-bit | 270.3M | 116 | 2.13 | 282.6 | <img src="assets/available.png" width="16" alt="Ready"> <code>maskgit36.safetensors</code> |
-| **BAR** | 36-bit | 297.6M | 256 | 2.09 | 249.7 | <img src="assets/available.png" width="16" alt="Ready"> <code>bar36.safetensors</code> |
+| **MaskGIT** | 36-bit | 270.3M | 116 | 2.13 | 282.6 | [<img src="assets/available.png" width="16" alt="Download maskgit36.safetensors">](https://huggingface.co/weiZH/GRNs/resolve/main/maskgit36.safetensors?download=true) [maskgit36.safetensors](https://huggingface.co/weiZH/GRNs/blob/main/maskgit36.safetensors) |
+| **BAR** | 36-bit | 297.6M | 256 | 2.09 | 249.7 | [<img src="assets/available.png" width="16" alt="Download bar36.safetensors">](https://huggingface.co/weiZH/GRNs/resolve/main/bar36.safetensors?download=true) [bar36.safetensors](https://huggingface.co/weiZH/GRNs/blob/main/bar36.safetensors) |
 | **MaskGIT** | 64-bit | 147.8M | 64 | 2.48 | 258.7 | <img src="assets/planned.png" width="16" alt="Planned"> Coming soon |
 | **MaskGIT** | 64-bit | 270.6M | 64 | 2.03 | 267.6 | <img src="assets/planned.png" width="16" alt="Planned"> Coming soon |
 
@@ -83,7 +84,15 @@ python GRNTok/tools/count_parameters.py GRNTok/configs/*.yaml
 
 ### 2. Set up the weights
 
-Place the checkpoints you need in `weights/`. Reconstruction requires just one tokenizer. For generation, pair `grntok36.pt` with either 36-bit generator.
+Download only the files you need from [Hugging Face](https://huggingface.co/weiZH/GRNs). The first command below fetches the 18-bit tokenizer for the reconstruction example. The second fetches the 36-bit tokenizer and both generators.
+
+```bash
+python -m pip install "huggingface_hub>=1"
+hf download weiZH/GRNs grntok18.pt --local-dir weights
+hf download weiZH/GRNs grntok36.pt maskgit36.safetensors bar36.safetensors --local-dir weights
+```
+
+For generation, pair `grntok36.pt` with either 36-bit generator.
 
 ```text
 weights/
