@@ -1,0 +1,63 @@
+# ImageNet-1K reconstruction; epochs are one-based.
+model:
+  image_size: 256
+  patch_size: 16
+  encoder_depth: 12
+  projector_depth: 1
+  decoder_depth: 12
+  routed_layers: 12
+  experts: 8
+  width: 768
+  attention_heads: 12
+  ffn_width: 3072
+  temperature: 1.0
+  refinement_channels: 64
+  patch_output_channels: 16
+
+data:
+  train_resize: 256
+  horizontal_flip_probability: 0.5
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+  train_images: 1281167
+
+optimizer:
+  tokenizer_lr: 0.0001
+  discriminator_lr: 0.0001
+  tokenizer_betas: [0.9, 0.95]
+  discriminator_betas: [0.5, 0.95]
+  weight_decay: 0.0
+  warmup_epochs: 5
+  cosine_end_epoch: 54
+  minimum_tokenizer_lr: 0.00005
+
+loss:
+  reconstruction_weight: 1.0
+  perceptual_weight: 1.0
+  adversarial_weight: 1.0
+  mi_weight: 0.01
+  discriminator_start_epoch: 55
+  generator_adversarial_start_epoch: 58
+
+gan:
+  feature_layers: [2, 5, 8, 11]
+  head_kernel_size: 9
+  normalization_epsilon: 0.000001
+  discriminator_weight: 0.4
+  lecam_weight: 0.001
+  lecam_ema_decay: 0.999
+  consistency_weight: 4.0
+  weak_augmentation_probability: 0.5
+  strong_augmentation_probability: 1.0
+  weak_cutout_ratio: 0.2
+  strong_cutout_ratio: 0.5
+  translation_ratio: 0.125
+  dino_crop_probability: 0.5
+
+training:
+  epochs: 150
+  global_batch_size: 624
+  precision: bf16
+  seed: 42
+  workers: 8
+  log_every: 20

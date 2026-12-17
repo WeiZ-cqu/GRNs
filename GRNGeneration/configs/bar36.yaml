@@ -1,0 +1,46 @@
+model:
+  kind: bar
+  grid_size: 16
+  routing_layers: 12
+  experts: 8
+  num_classes: 1000
+  blocks: 24
+  width: 768
+  heads: 12
+  head_blocks: 3
+  head_width: 1024
+  repeated_class_tokens: 32
+  activation_checkpointing: false
+training:
+  epochs: 400
+  global_batch_size: 2052
+  peak_lr: 0.0004
+  min_lr: 0.00001
+  betas: [0.9, 0.96]
+  weight_decay: 0.03
+  warmup_epochs: 100
+  class_dropout: 0.1
+  ema_decay: null
+  gradient_clip: 1.0
+  precision: bf16
+  allow_tf32: true
+  seed: 42
+  workers: 8
+  compile: true
+  bar_mask_logit_mean: 0.0
+  bar_mask_logit_std: 0.8
+  bar_unmasked_loss_weight: 0.1
+  order_anneal_start_epoch: 200
+  order_anneal_end_epoch: 300
+data:
+  image_size: 256
+  horizontal_flip_codes: true
+sampling:
+  cfg_mode: linear
+  precision: fp32
+  allow_tf32: true
+  temperature: 1.0
+  bar_cfg_start: 1.0
+  bar_cfg_end: 4.5
+  bar_kv_cache: true
+  bar_head_iterations: 12

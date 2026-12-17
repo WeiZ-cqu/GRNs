@@ -1,0 +1,54 @@
+model:
+  kind: maskgit
+  grid_size: 16
+  routing_layers: 12
+  experts: 8
+  num_classes: 1000
+  blocks: 24
+  width: 768
+  heads: 12
+training:
+  epochs: 800
+  global_batch_size: 1536
+  peak_lr: 0.0001
+  min_lr: 0.000001
+  betas: [0.9, 0.999]
+  weight_decay: 0.02
+  warmup_epochs: 5
+  class_dropout: 0.1
+  ema_decay: 0.9999
+  gradient_clip: 1.0
+  precision: bf16
+  allow_tf32: true
+  seed: 42
+  workers: 8
+  compile: true
+  mask_time_power: 1.47
+data:
+  image_size: 256
+  horizontal_flip_codes: false
+sampling:
+  cfg_mode: original_adaptive
+  precision: bf16
+  allow_tf32: true
+  pad_last_batch: true
+  temperature: 1.0
+
+  # Stagewise sampling. The default split uses 116 iterations.
+  stage_steps: [31, 21, 64]
+  mask_boundaries: [0.86, 0.30]
+  stage_cfg: [1.0, 3.0, 2.0]
+  stage_schedules: [arccos, arccos, linear]
+  stage_selection: [random, confidence, random]
+  selection_gumbel: 5.5
+  adaptive_kl_budget: 0.04
+  adaptive_cfg_min: 1.0
+  adaptive_cfg_max: 16.0
+  adaptive_bisection_steps: 12
+
+  # Single-stage confidence sampling with a cosine CFG ramp.
+  baseline_steps: 64
+  baseline_mask: cosine
+  baseline_cfg_max: 3.5
+  baseline_cfg_epsilon: 0.02
+  baseline_gumbel: 12.0

@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grn-generation"
+version = "0.1.0"
+description = "MaskGIT and BAR priors for GRNTok trajectories"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.4", "torchvision>=0.19", "numpy>=1.26", "Pillow>=10",
+    "PyYAML>=6", "einops>=0.8", "timm>=1.0", "safetensors>=0.4",
+]
+
+[project.scripts]
+grn-gen-train = "grn_generation.train:main"
+grn-gen-sample = "grn_generation.sample:main"
+grn-gen-extract = "grn_generation.extract:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools]
+license-files = ["LICENSES/*.txt"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["outputs", "weights"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E501"]

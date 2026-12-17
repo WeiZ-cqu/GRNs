@@ -1,0 +1,48 @@
+# Batch size is global; epochs count complete dataset passes.
+model:
+  res: 256
+  channels: 3
+  bits: 5
+  crop: 0
+  lik: dmol
+  width: 512
+  widths: 1:512,4:512,8:512,16:512,32:512,64:512,128:512,256:128
+  min_mid: 32
+  bottleneck: 0.25
+  enc: 256x1,256d2,128x6,128d2,64x12,64d2,32x17,32d2,16x7,16d2,8x4,8d2,4x3,4d4,1x2
+  dec: 1x2,4m1,4x3,8m4,8x4,16m8,16x7,32m16,32x17,64m32,64x12,128m64,128x7,256m128
+  K: 64
+  n_mix: 10
+  code_std: 1.0
+  unimix: 0.01
+  ucap: 2.0
+  ckpt_res: 0
+training:
+  epochs: 200
+  global_batch_size: 4
+  optimizer: adamw
+  learning_rate: 0.0004
+  betas:
+  - 0.9
+  - 0.9
+  weight_decay: 0.01
+  gradient_clip: 200
+  warmup_updates: 2000
+  lr_floor_ratio: 0.1
+  ema_decay: 0.9998
+  skip_multiplier: 5.0
+  skip_absolute: 1000000000.0
+  skip_min_accepted: 500
+  gradient_ema_decay: 0.99
+  gradient_ema_start: 50
+  precision: bf16
+  compile: true
+  compile_mode: reduce-overhead
+  seed: 0
+  log_every: 250
+  bucket_mb: 25.0
+  recovery_skip_fraction: 0.8
+data:
+  dataset: celebahq256
+  train_images: 27000
+  horizontal_flip: 0.5

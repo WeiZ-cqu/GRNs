@@ -1,0 +1,48 @@
+# Batch size is global; epochs count complete dataset passes.
+model:
+  res: 32
+  channels: 1
+  bits: 8
+  crop: 2
+  lik: bern
+  width: 128
+  widths: ''
+  min_mid: 0
+  bottleneck: 0.25
+  enc: 32x4,32d2,16x8,16d2,8x8,8d2,4x3,4d4,1x2
+  dec: 1x2,4m1,4x4,8m4,8x24,16m8,16x32,32m16,32x6
+  K: 64
+  n_mix: 10
+  code_std: 1.0
+  unimix: 0.01
+  ucap: 2.0
+  ckpt_res: 0
+training:
+  epochs: 300
+  global_batch_size: 64
+  optimizer: adamax
+  learning_rate: 0.001
+  betas:
+  - 0.9
+  - 0.999
+  weight_decay: 0.0
+  gradient_clip: null
+  warmup_updates: 2000
+  lr_floor_ratio: 0.1
+  ema_decay: 0.9998
+  skip_multiplier: 5.0
+  skip_absolute: 1000000000.0
+  skip_min_accepted: 500
+  gradient_ema_decay: 0.99
+  gradient_ema_start: 50
+  precision: bf16
+  compile: true
+  compile_mode: reduce-overhead
+  seed: 0
+  log_every: 500
+  bucket_mb: 25.0
+  recovery_skip_fraction: 0.8
+data:
+  dataset: mnist
+  train_images: 60000
+  horizontal_flip: 0

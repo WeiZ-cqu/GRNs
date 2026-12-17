@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grntok"
+version = "0.1.0"
+description = "Fixed-rate generative routing tokenizers for ImageNet-1K"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.4", "torchvision>=0.19", "numpy>=1.26", "Pillow>=10",
+  "PyYAML>=6", "lpips==0.1.4", "safetensors>=0.4",
+]
+
+[project.scripts]
+grntok-train = "grntok.train:main"
+grntok-reconstruct = "grntok.reconstruct:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools]
+license-files = ["LICENSES/*.txt"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = [".deps", "outputs", "weights"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E501"]
