@@ -29,7 +29,7 @@ GRNTok divides a 256 × 256 image into a 16 × 16 grid of patches. In the 18-bit
 
 **What happens when two images exchange routes?** Moving from left to right, we replace the first 1, 3, or 5 of the six decisions in the source image with decisions from the target. The bars show which layers come from the source (teal) and the target (orange).
 
-![In the first row a snow leopard takes on the features of a tiger. In the second, a white daisy takes on the color and shape of a red flower as more early routing decisions are exchanged.](assets/routing.jpg)
+![As more early routing decisions are replaced, a white daisy takes on the color and shape of a red flower in the top row. In the bottom row, coastal cliffs give way to a city skyline across a bay.](assets/routing.jpg)
 
 <details>
 <summary><strong>Architecture and likelihood models</strong></summary>
